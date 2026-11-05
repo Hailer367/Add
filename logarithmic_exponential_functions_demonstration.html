@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group 4: Logarithmic & Exponential Functions (Presenter Mode)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for rendering TeX formatting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-800 border-b border-slate-700 px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-7 bg-indigo-500 rounded-sm inline-block"></span>
+                <div>
+                    <h1 class="text-xl font-bold text-white tracking-tight">Group 4: Exponential & Logarithmic Inverses</h1>
+                    <p class="text-xs text-slate-400">Interactive Presenter Tool • Symmetry across $y = x$</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Group Info -->
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-700/60 border border-slate-600 rounded-lg p-1 flex items-center text-xs">
+                    <button id="modeGuidedBtn" class="px-3 py-1.5 rounded-md font-medium transition bg-indigo-600 text-white shadow-sm">
+                        🎙️ Guided Presenter Mode
+                    </button>
+                    <button id="modeFreeBtn" class="px-3 py-1.5 rounded-md font-medium text-slate-300 hover:text-white transition">
+                        ⚡ Free Explore
+                    </button>
+                </div>
+                <div class="hidden md:block text-xs bg-indigo-950/80 text-indigo-300 border border-indigo-700/60 px-3 py-2 rounded-lg font-mono">
+                    Members: Brook, Teddy, Yafet
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto w-full flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Presenter Script & Controls (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+
+            <!-- Guided Presentation Teleprompter / Speaker Script Card -->
+            <div id="presenterCard" class="bg-slate-800 border-2 border-indigo-500/80 rounded-xl shadow-lg p-5 flex flex-col justify-between transition-all">
+                
+                <div>
+                    <!-- Header step counter -->
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="stepBadge" class="bg-indigo-600 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase tracking-wider">Step 1 of 5</span>
+                            <span id="stepTitle" class="font-semibold text-slate-200 text-sm">Exponential Base</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Speaker Teleprompter</span>
+                    </div>
+
+                    <!-- Teleprompter Reading Box -->
+                    <div class="bg-slate-900/90 rounded-lg p-4 border border-indigo-900/60 mb-4">
+                        <div class="text-xs uppercase tracking-wider text-indigo-400 font-bold mb-1.5 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                            Read Aloud to Class:
+                        </div>
+                        <p id="scriptText" class="text-base text-slate-100 font-medium leading-relaxed italic">
+                            "Exponential growth starts here. Notice how as x gets larger, y grows very fast. Watch what happens when we change the base b!"
+                        </p>
+                    </div>
+
+                    <!-- Step Explanation Breakdown -->
+                    <div class="text-xs text-slate-300 space-y-1.5 bg-slate-800/80 p-3 rounded-md border border-slate-700/60">
+                        <div class="font-semibold text-indigo-300 flex items-center gap-1">
+                            💡 What's happening visually:
+                        </div>
+                        <p id="stepDetail" class="text-slate-400 leading-normal">
+                            We start with the exponential function $f(x) = b^x$. Adjust the base slider below to see how steep the curve becomes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step Navigation Bar -->
+                <div class="mt-5 pt-3 border-t border-slate-700 flex items-center justify-between gap-2">
+                    <button id="prevStepBtn" class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-slate-200 text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1 transition">
+                        ◀ Previous
+                    </button>
+
+                    <!-- Progress Dots -->
+                    <div class="flex items-center gap-1.5" id="progressDots">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                    </div>
+
+                    <button id="nextStepBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1 shadow transition">
+                        Next Step ▶
+                    </button>
+                </div>
+            </div>
+
+            <!-- Parameters & Presets Control Panel -->
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                    <h2 class="text-sm font-semibold text-white">Parameters & Base Presets</h2>
+                    <span class="text-xs text-slate-400 font-mono">Quick Tools</span>
+                </div>
+
+                <!-- Quick Preset Base Buttons -->
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1.5 font-medium">Quick Base ($b$) Presets:</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="preset-btn bg-slate-700 hover:bg-slate-600 text-slate-200 font-mono text-xs py-1.5 rounded border border-slate-600 transition" data-base="2">b = 2 (Binary)</button>
+                        <button class="preset-btn bg-slate-700 hover:bg-slate-600 text-slate-200 font-mono text-xs py-1.5 rounded border border-slate-600 transition" data-base="2.718">b = e (2.718)</button>
+                        <button class="preset-btn bg-slate-700 hover:bg-slate-600 text-slate-200 font-mono text-xs py-1.5 rounded border border-slate-600 transition" data-base="10">b = 10 (Common)</button>
+                    </div>
+                </div>
+
+                <!-- Base Slider -->
+                <div class="space-y-1">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-300">Base ($b$):</span>
+                        <span id="baseValDisplay" class="font-mono text-indigo-400 font-bold bg-slate-900 px-2 py-0.5 rounded">2.0</span>
+                    </div>
+                    <input type="range" id="baseSlider" min="0.1" max="5.0" step="0.1" value="2.0" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                </div>
+
+                <!-- Point Position Slider (Hidden when Point P is not visible) -->
+                <div id="xSliderContainer" class="space-y-1">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-300">Point $P$ Input ($x$):</span>
+                        <span id="xValDisplay" class="font-mono text-blue-400 font-bold bg-slate-900 px-2 py-0.5 rounded">1.00</span>
+                    </div>
+                    <input type="range" id="xSlider" min="-3.0" max="3.0" step="0.05" value="1.0" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                </div>
+
+                <!-- Display Checkboxes -->
+                <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-700/60">
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="toggleGrid" checked class="rounded text-indigo-600 bg-slate-900 border-slate-700">
+                        <span>Show Grid</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="toggleProjections" checked class="rounded text-indigo-600 bg-slate-900 border-slate-700">
+                        <span>Show Projection Box</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Live Point Swap Callout Box -->
+            <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-emerald-950 border border-indigo-800/60 rounded-xl p-4 shadow-md flex items-center justify-between">
+                <div>
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Coordinate Swap Reflection</div>
+                    <div class="flex items-center gap-3 font-mono text-base font-bold">
+                        <span id="badgeP" class="text-blue-400">P(1.00, 2.00)</span>
+                        <span class="text-slate-500">➔</span>
+                        <span id="badgePPrime" class="text-emerald-400">P'(2.00, 1.00)</span>
+                    </div>
+                </div>
+                <div class="text-right text-xs text-indigo-300 font-mono bg-slate-900/80 px-2.5 py-1.5 rounded border border-indigo-800/40">
+                    $(x, y) \rightarrow (y, x)$
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Canvas Visualization Workspace (7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 flex-1 flex flex-col min-h-[520px] relative">
+                
+                <!-- Canvas Header Bar -->
+                <div class="flex flex-wrap items-center justify-between border-b border-slate-700 pb-3 mb-3 gap-2">
+                    <div class="flex items-center gap-2 text-xs font-semibold">
+                        <span class="text-slate-200">Interactive Canvas</span>
+                        <span id="canvasFocusTag" class="bg-indigo-900/80 text-indigo-300 px-2 py-0.5 rounded border border-indigo-700/50">Viewing f(x)</span>
+                    </div>
+
+                    <!-- Canvas Color Legend -->
+                    <div class="flex items-center gap-4 text-xs font-mono">
+                        <span id="legF" class="flex items-center gap-1.5 text-blue-400 font-bold transition-opacity duration-300">
+                            <span class="w-3 h-1 bg-blue-500 inline-block rounded"></span> f(x) = b^x
+                        </span>
+                        <span id="legLine" class="flex items-center gap-1.5 text-amber-400 font-bold transition-opacity duration-300">
+                            <span class="w-3 h-0.5 bg-amber-400 inline-block border-b border-dashed border-amber-400"></span> y = x
+                        </span>
+                        <span id="legG" class="flex items-center gap-1.5 text-emerald-400 font-bold transition-opacity duration-300">
+                            <span class="w-3 h-1 bg-emerald-500 inline-block rounded"></span> g(x) = log_b(x)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Canvas Box Container -->
+                <div id="canvasContainer" class="flex-1 w-full relative bg-slate-950 rounded-lg border border-slate-700/80 overflow-hidden cursor-crosshair">
+                    <canvas id="mathCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- Mouse Hint Banner -->
+                    <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-md shadow text-xs text-slate-300 pointer-events-none flex items-center gap-2">
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11.5a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0z"></path></svg>
+                        <span>Drag <strong class="text-blue-400">P</strong> along the curve or click screen to move</span>
+                    </div>
+
+                    <!-- Canvas Zoom Buttons -->
+                    <div class="absolute top-3 right-3 flex flex-col gap-1">
+                        <button id="zoomIn" class="w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded text-slate-200 font-bold shadow flex items-center justify-center">+</button>
+                        <button id="zoomOut" class="w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded text-slate-200 font-bold shadow flex items-center justify-center">-</button>
+                        <button id="recenter" class="w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded text-slate-200 text-xs shadow flex items-center justify-center">⌖</button>
+                    </div>
+                </div>
+
+                <!-- Base Warning -->
+                <div id="baseWarning" class="hidden mt-3 bg-amber-950/80 border border-amber-700 text-amber-200 px-4 py-2 rounded text-xs">
+                    <strong>Note for b = 1:</strong> Logarithms are undefined for base 1 because $1^y = 1$ for all $y$.
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Presentation Steps Configuration
+        const steps = [
+            {
+                number: 1,
+                title: "1. What is an Exponential Function?",
+                script: '"An exponential function simply means repeated multiplication. When we write f(x) = b^x, our base number b is multiplied by itself x times. Notice how the curve starts flat on the left and then shoots straight up on the right. That is exponential growth!"',
+                detail: "[Action: Drag the Base slider or click 'b = 2' / 'b = 10']. Notice how a bigger base makes the curve shoot up much faster because we are multiplying by a larger number every step.",
+                focus: "exponential",
+                showF: true,
+                showLine: false,
+                showG: false,
+                showP: true,
+                showPPrime: false,
+                showReflection: false
+            },
+            {
+                number: 2,
+                title: "2. The Mirror Line (y = x)",
+                script: '"Before we look at logarithms, look at this dotted diagonal line: y = x. In math, this line acts like a perfect diagonal mirror. Whatever happens above this line will be reflected symmetrically below it."',
+                detail: "[Action: Point to the golden dotted line]. On this line, x and y are always identical, like (1,1), (2,2), or (3,3). It is the center of our mirror.",
+                focus: "symmetry",
+                showF: true,
+                showLine: true,
+                showG: false,
+                showP: true,
+                showPPrime: false,
+                showReflection: false
+            },
+            {
+                number: 3,
+                title: "3. Point P (Input and Output)",
+                script: '"Let\'s pick a point P on our exponential curve, like P(1, 2). This means: if our input x is 1, our output y is 2 because 2^1 = 2. Input goes first, output goes second!"',
+                detail: "[Action: Drag point P along the blue curve]. Watch how moving P changes the input (x) and output (y) values in real time.",
+                focus: "pointP",
+                showF: true,
+                showLine: true,
+                showG: false,
+                showP: true,
+                showPPrime: false,
+                showReflection: true
+            },
+            {
+                number: 4,
+                title: "4. What is a Logarithm? (The Swap)",
+                script: '"A logarithm is just an exponential function turned backwards! Instead of asking \'what is 2^3?\', a log asks: \'What exponent gives me 8?\'. Because it is the exact reverse, we swap the coordinates from (x, y) into (y, x). That flipped point P\' creates our green logarithmic curve g(x) = log_b(x)!"',
+                detail: "[Action: Compare P and P' badges below]. Point P(1, 2) on the exponential curve becomes P'(2, 1) on the log curve. They reflect perfectly across y = x!",
+                focus: "logarithm",
+                showF: true,
+                showLine: true,
+                showG: true,
+                showP: true,
+                showPPrime: true,
+                showReflection: true
+            },
+            {
+                number: 5,
+                title: "5. Try It Yourself!",
+                script: '"Now watch as we move point P continuously along the blue curve. Point P\' follows along the green curve like a shadow across the mirror line. No matter where P goes, the x and y numbers simply swap places!"',
+                detail: "[Action: Drag point P back and forth or test base presets]. Exponentials and logarithms are two sides of the exact same coin!",
+                focus: "full",
+                showF: true,
+                showLine: true,
+                showG: true,
+                showP: true,
+                showPPrime: true,
+                showReflection: true
+            }
+        ];
+
+        // State Management
+        let currentStepIdx = 0;
+        let isGuidedMode = true;
+
+        const state = {
+            b: 2.0,
+            px: 1.0,
+            scale: 50,
+            offsetX: 0,
+            offsetY: 0,
+            isDraggingP: false,
+            isPanning: false,
+            panStartX: 0,
+            panStartY: 0,
+            showGrid: true,
+            showProjections: true
+        };
+
+        // DOM Elements
+        const canvas = document.getElementById('mathCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvasContainer');
+
+        const presenterCard = document.getElementById('presenterCard');
+        const stepBadge = document.getElementById('stepBadge');
+        const stepTitle = document.getElementById('stepTitle');
+        const scriptText = document.getElementById('scriptText');
+        const stepDetail = document.getElementById('stepDetail');
+        const prevStepBtn = document.getElementById('prevStepBtn');
+        const nextStepBtn = document.getElementById('nextStepBtn');
+        const progressDots = document.getElementById('progressDots');
+
+        const modeGuidedBtn = document.getElementById('modeGuidedBtn');
+        const modeFreeBtn = document.getElementById('modeFreeBtn');
+
+        const baseSlider = document.getElementById('baseSlider');
+        const baseValDisplay = document.getElementById('baseValDisplay');
+        const xSliderContainer = document.getElementById('xSliderContainer');
+        const xSlider = document.getElementById('xSlider');
+        const xValDisplay = document.getElementById('xValDisplay');
+
+        const badgeP = document.getElementById('badgeP');
+        const badgePPrime = document.getElementById('badgePPrime');
+        const canvasFocusTag = document.getElementById('canvasFocusTag');
+
+        const legF = document.getElementById('legF');
+        const legLine = document.getElementById('legLine');
+        const legG = document.getElementById('legG');
+        const baseWarning = document.getElementById('baseWarning');
+
+        // Math Evaluations
+        function evaluateF(x, b) {
+            return Math.pow(b, x);
+        }
+
+        function evaluateG(x, b) {
+            if (b <= 0 || b === 1 || x <= 0) return NaN;
+            return Math.log(x) / Math.log(b);
+        }
+
+        // Screen Conversions
+        function mathToScreen(x, y) {
+            const centerX = canvas.width / 2 + state.offsetX;
+            const centerY = canvas.height / 2 + state.offsetY;
+            return {
+                x: centerX + x * state.scale,
+                y: centerY - y * state.scale
+            };
+        }
+
+        function screenToMath(sx, sy) {
+            const centerX = canvas.width / 2 + state.offsetX;
+            const centerY = canvas.height / 2 + state.offsetY;
+            return {
+                x: (sx - centerX) / state.scale,
+                y: (centerY - sy) / state.scale
+            };
+        }
+
+        function resizeCanvas() {
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            render();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        // Step Navigation Logic
+        function updateStepUI() {
+            const step = steps[currentStepIdx];
+            
+            stepBadge.textContent = `Step ${step.number} of 5`;
+            stepTitle.textContent = step.title;
+            scriptText.textContent = step.script;
+            stepDetail.textContent = step.detail;
+
+            // Show or hide Point P slider depending on whether step displays Point P
+            if (step.showP) {
+                xSliderContainer.classList.remove('hidden');
+            } else {
+                xSliderContainer.classList.add('hidden');
+            }
+
+            // Re-trigger MathJax rendering for dynamically injected math TeX
+            if (window.MathJax) {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub, stepDetail]);
+            }
+
+            // Update Progress dots
+            const dots = progressDots.querySelectorAll('span');
+            dots.forEach((dot, idx) => {
+                if (idx === currentStepIdx) {
+                    dot.className = "w-3 h-3 rounded-full bg-indigo-500 ring-2 ring-indigo-300";
+                } else if (idx < currentStepIdx) {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-indigo-800";
+                } else {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-slate-700";
+                }
+            });
+
+            // Button States
+            prevStepBtn.disabled = currentStepIdx === 0;
+            if (currentStepIdx === steps.length - 1) {
+                nextStepBtn.textContent = "Finish Tour 🎉";
+            } else {
+                nextStepBtn.textContent = "Next Step ▶";
+            }
+
+            // Update Legend & Focus Tag
+            canvasFocusTag.textContent = step.title.split('.')[1] || step.title;
+            
+            legF.style.opacity = step.showF ? "1" : "0.2";
+            legLine.style.opacity = step.showLine ? "1" : "0.2";
+            legG.style.opacity = step.showG ? "1" : "0.2";
+
+            render();
+        }
+
+        prevStepBtn.addEventListener('click', () => {
+            if (currentStepIdx > 0) {
+                currentStepIdx--;
+                updateStepUI();
+            }
+        });
+
+        nextStepBtn.addEventListener('click', () => {
+            if (currentStepIdx < steps.length - 1) {
+                currentStepIdx++;
+                updateStepUI();
+            } else {
+                // Switch to free mode at end of tour
+                setMode(false);
+            }
+        });
+
+        // Mode Switching
+        function setMode(guided) {
+            isGuidedMode = guided;
+            if (guided) {
+                modeGuidedBtn.className = "px-3 py-1.5 rounded-md font-medium transition bg-indigo-600 text-white shadow-sm";
+                modeFreeBtn.className = "px-3 py-1.5 rounded-md font-medium text-slate-300 hover:text-white transition";
+                presenterCard.classList.remove('opacity-60');
+                updateStepUI();
+            } else {
+                modeGuidedBtn.className = "px-3 py-1.5 rounded-md font-medium text-slate-300 hover:text-white transition";
+                modeFreeBtn.className = "px-3 py-1.5 rounded-md font-medium transition bg-indigo-600 text-white shadow-sm";
+                stepBadge.textContent = "Free Mode";
+                stepTitle.textContent = "Full Exploration";
+                scriptText.textContent = '"Drag point P or change base sliders freely to explore logarithmic and exponential relations!"';
+                stepDetail.textContent = "All functions, lines of symmetry, and reflection points are fully active.";
+                canvasFocusTag.textContent = "Free Exploration";
+                legF.style.opacity = "1";
+                legLine.style.opacity = "1";
+                legG.style.opacity = "1";
+                xSliderContainer.classList.remove('hidden');
+                render();
+            }
+        }
+
+        modeGuidedBtn.addEventListener('click', () => setMode(true));
+        modeFreeBtn.addEventListener('click', () => setMode(false));
+
+        // Preset Buttons
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const val = parseFloat(e.target.dataset.base);
+                state.b = val;
+                baseSlider.value = val;
+                render();
+            });
+        });
+
+        // Main Rendering Loop
+        function render() {
+            const stepConfig = isGuidedMode ? steps[currentStepIdx] : {
+                showF: true, showLine: true, showG: true, showP: true, showPPrime: true, showReflection: true
+            };
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2 + state.offsetX;
+            const centerY = height / 2 + state.offsetY;
+
+            // 1. Grid
+            if (state.showGrid) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#334155'; // Dark slate grid
+                ctx.lineWidth = 1;
+                const step = state.scale;
+                
+                for (let x = centerX % step; x < width; x += step) {
+                    ctx.moveTo(x, 0); ctx.lineTo(x, height);
+                }
+                for (let y = centerY % step; y < height; y += step) {
+                    ctx.moveTo(0, y); ctx.lineTo(width, y);
+                }
+                ctx.stroke();
+            }
+
+            // 2. Main Axes
+            ctx.beginPath();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, centerY); ctx.lineTo(width, centerY); // X axis
+            ctx.moveTo(centerX, 0); ctx.lineTo(centerX, height); // Y axis
+            ctx.stroke();
+
+            // Axis Numbering
+            ctx.fillStyle = '#64748b';
+            ctx.font = '11px Inter, font-mono';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+
+            const minX = Math.floor((-centerX) / state.scale);
+            const maxX = Math.ceil((width - centerX) / state.scale);
+            for (let i = minX; i <= maxX; i++) {
+                if (i === 0) continue;
+                const pos = mathToScreen(i, 0);
+                ctx.fillText(i.toString(), pos.x, centerY + 5);
+            }
+
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            const minY = Math.floor((centerY - height) / state.scale);
+            const maxY = Math.ceil(centerY / state.scale);
+            for (let j = minY; j <= maxY; j++) {
+                if (j === 0) continue;
+                const pos = mathToScreen(0, j);
+                ctx.fillText(j.toString(), centerX - 6, pos.y);
+            }
+
+            // 3. Line of Symmetry y = x
+            if (stepConfig.showLine) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#fbbf24'; // Warm Amber
+                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 6]);
+                const p1 = mathToScreen(-20, -20);
+                const p2 = mathToScreen(20, 20);
+                ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                const lbl = mathToScreen(Math.min(maxX, maxY) - 0.8, Math.min(maxX, maxY) - 0.8);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 12px Inter';
+                ctx.fillText('y = x', lbl.x - 10, lbl.y - 10);
+            }
+
+            // 4. Plot Exponential f(x) = b^x
+            if (stepConfig.showF) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#3b82f6'; // Bright Blue
+                ctx.lineWidth = 3.5;
+                let started = false;
+
+                for (let px = 0; px <= width; px += 2) {
+                    const mathPt = screenToMath(px, 0);
+                    const valY = evaluateF(mathPt.x, state.b);
+                    const screenPt = mathToScreen(mathPt.x, valY);
+
+                    if (screenPt.y >= -100 && screenPt.y <= height + 100) {
+                        if (!started) { ctx.moveTo(screenPt.x, screenPt.y); started = true; }
+                        else { ctx.lineTo(screenPt.x, screenPt.y); }
+                    } else { started = false; }
+                }
+                ctx.stroke();
+            }
+
+            // 5. Plot Logarithmic g(x) = log_b(x)
+            if (stepConfig.showG && state.b !== 1) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#10b981'; // Emerald Green
+                ctx.lineWidth = 3.5;
+                let started = false;
+
+                for (let px = 0; px <= width; px += 2) {
+                    const mathPt = screenToMath(px, 0);
+                    if (mathPt.x <= 0) continue;
+
+                    const valY = evaluateG(mathPt.x, state.b);
+                    const screenPt = mathToScreen(mathPt.x, valY);
+
+                    if (screenPt.y >= -100 && screenPt.y <= height + 100) {
+                        if (!started) { ctx.moveTo(screenPt.x, screenPt.y); started = true; }
+                        else { ctx.lineTo(screenPt.x, screenPt.y); }
+                    } else { started = false; }
+                }
+                ctx.stroke();
+            }
+
+            // Calculate Math Points
+            const py = evaluateF(state.px, state.b);
+            const ptP = mathToScreen(state.px, py);
+
+            const pPrimeX = py;
+            const pPrimeY = state.px;
+            const ptPPrime = mathToScreen(pPrimeX, pPrimeY);
+
+            // Projection Lines (Axis connection box)
+            if (state.showProjections && stepConfig.showP) {
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(59, 130, 246, 0.4)';
+                ctx.setLineDash([3, 3]);
+                const originPt = mathToScreen(0, 0);
+                const xOnAxis = mathToScreen(state.px, 0);
+                const yOnAxis = mathToScreen(0, py);
+
+                ctx.moveTo(ptP.x, ptP.y); ctx.lineTo(xOnAxis.x, xOnAxis.y);
+                ctx.moveTo(ptP.x, ptP.y); ctx.lineTo(yOnAxis.x, yOnAxis.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Reflection Connector Line P -> P'
+            if (stepConfig.showReflection && stepConfig.showPPrime && state.b !== 1) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#f43f5e'; // Rose pink/red
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.moveTo(ptP.x, ptP.y);
+                ctx.lineTo(ptPPrime.x, ptPPrime.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Midpoint dot on y = x
+                const midX = (ptP.x + ptPPrime.x) / 2;
+                const midY = (ptP.y + ptPPrime.y) / 2;
+                ctx.beginPath();
+                ctx.fillStyle = '#f43f5e';
+                ctx.arc(midX, midY, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw Point P (Blue)
+            if (stepConfig.showP) {
+                ctx.beginPath();
+                ctx.fillStyle = '#3b82f6';
+                ctx.arc(ptP.x, ptP.y, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+                ctx.fillStyle = '#60a5fa';
+                ctx.font = 'bold 13px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(` P(${state.px.toFixed(2)}, ${py.toFixed(2)})`, ptP.x + 10, ptP.y - 10);
+            }
+
+            // Draw Point P' (Emerald)
+            if (stepConfig.showPPrime && state.b !== 1) {
+                ctx.beginPath();
+                ctx.fillStyle = '#10b981';
+                ctx.arc(ptPPrime.x, ptPPrime.y, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+                ctx.fillStyle = '#34d399';
+                ctx.font = 'bold 13px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(` P'(${pPrimeX.toFixed(2)}, ${pPrimeY.toFixed(2)})`, ptPPrime.x + 10, ptPPrime.y - 10);
+            }
+
+            // Update UI Labels & Warnings
+            baseValDisplay.textContent = state.b.toFixed(1);
+            xValDisplay.textContent = state.px.toFixed(2);
+            badgeP.textContent = `P(${state.px.toFixed(2)}, ${py.toFixed(2)})`;
+
+            if (state.b === 1) {
+                badgePPrime.textContent = `P'(Undefined)`;
+                baseWarning.classList.remove('hidden');
+            } else {
+                badgePPrime.textContent = `P'(${pPrimeX.toFixed(2)}, ${pPrimeY.toFixed(2)})`;
+                baseWarning.classList.add('hidden');
+            }
+        }
+
+        // Event Listeners for Sliders & Toggles
+        baseSlider.addEventListener('input', (e) => {
+            state.b = parseFloat(e.target.value);
+            render();
+        });
+
+        xSlider.addEventListener('input', (e) => {
+            state.px = parseFloat(e.target.value);
+            render();
+        });
+
+        document.getElementById('toggleGrid').addEventListener('change', (e) => {
+            state.showGrid = e.target.checked; render();
+        });
+        document.getElementById('toggleProjections').addEventListener('change', (e) => {
+            state.showProjections = e.target.checked; render();
+        });
+
+        // Zoom & Recenter
+        document.getElementById('zoomIn').addEventListener('click', () => {
+            state.scale = Math.min(state.scale * 1.25, 160); render();
+        });
+        document.getElementById('zoomOut').addEventListener('click', () => {
+            state.scale = Math.max(state.scale / 1.25, 15); render();
+        });
+        document.getElementById('recenter').addEventListener('click', () => {
+            state.offsetX = 0; state.offsetY = 0; state.scale = 50; render();
+        });
+
+        // Dragging P & Panning Canvas
+        function getMousePos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            const pos = getMousePos(e);
+            const py = evaluateF(state.px, state.b);
+            const ptP = mathToScreen(state.px, py);
+            const distP = Math.hypot(pos.x - ptP.x, pos.y - ptP.y);
+
+            if (distP < 18) {
+                state.isDraggingP = true;
+            } else {
+                state.isPanning = true;
+                state.panStartX = pos.x - state.offsetX;
+                state.panStartY = pos.y - state.offsetY;
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const pos = getMousePos(e);
+            if (state.isDraggingP) {
+                const mathPt = screenToMath(pos.x, pos.y);
+                state.px = Math.max(-3.0, Math.min(3.0, mathPt.x));
+                xSlider.value = state.px;
+                render();
+            } else if (state.isPanning) {
+                state.offsetX = pos.x - state.panStartX;
+                state.offsetY = pos.y - state.panStartY;
+                render();
+            } else {
+                const py = evaluateF(state.px, state.b);
+                const ptP = mathToScreen(state.px, py);
+                const distP = Math.hypot(pos.x - ptP.x, pos.y - ptP.y);
+                canvas.style.cursor = distP < 18 ? 'grab' : 'crosshair';
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            state.isDraggingP = false;
+            state.isPanning = false;
+        });
+
+        // Touch Support
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                const pos = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+                const py = evaluateF(state.px, state.b);
+                const ptP = mathToScreen(state.px, py);
+                if (Math.hypot(pos.x - ptP.x, pos.y - ptP.y) < 25) {
+                    state.isDraggingP = true;
+                    e.preventDefault();
+                }
+            }
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (state.isDraggingP && e.touches.length === 1) {
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                const pos = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+                const mathPt = screenToMath(pos.x, pos.y);
+                state.px = Math.max(-3.0, Math.min(3.0, mathPt.x));
+                xSlider.value = state.px;
+                render();
+                e.preventDefault();
+            }
+        });
+
+        canvas.addEventListener('touchend', () => { state.isDraggingP = false; });
+
+        // App Init
+        window.onload = () => {
+            resizeCanvas();
+            updateStepUI();
+        };
+    </script>
+</body>
+</html>
